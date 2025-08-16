@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>All Habits</h2>
+  {% if habits %}
+  <table class="table">
+    <thead><tr><th>Name</th><th>Target</th><th>Started</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for h in habits %}
+      <tr>
+        <td>{{ h['name'] }}</td>
+        <td>{{ h['target_per_day'] }}</td>
+        <td>{{ h['start_date'] }}</td>
+        <td>{{ "Archived" if h['archived'] else "Active" }}</td>
+        <td>
+          <a class="btn" href="{{ url_for('toggle_archive', habit_id=h['id']) }}">
+            {{ "Unarchive" if h['archived'] else "Archive" }}
+          </a>
+          <a class="btn" href="{{ url_for('history', habit_id=h['id']) }}">History</a>
+          <a class="btn" href="{{ url_for('stats', habit_id=h['id']) }}">Stats</a>
+          <a class="btn" href="{{ url_for('export_csv', habit_id=h['id']) }}">Export CSV</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p>No habits found.</p>
+  {% endif %}
+</section>
+{% endblock %}

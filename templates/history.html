@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>30-Day History — {{ habit['name'] }}</h2>
+  <p>Target: {{ habit['target_per_day'] }} | Current streak: {{ cur_streak }} | Best: {{ best_streak }}</p>
+  <table class="table">
+    <thead><tr><th>Date</th><th>Count</th><th>Met</th></tr></thead>
+    <tbody>
+      {% for d, c, met in rows %}
+      <tr>
+        <td>{{ d }}</td>
+        <td>{{ c }}</td>
+        <td>{{ "✓" if met else "·" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

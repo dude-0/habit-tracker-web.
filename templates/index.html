@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Today's Checklist — {{ today }}</h2>
+  {% if habits %}
+  <form method="post" action="{{ url_for('log_today') }}">
+    <table class="table">
+      <thead>
+        <tr><th>Habit</th><th>Target</th><th>Today's Count</th><th>Met?</th><th>History</th></tr>
+      </thead>
+      <tbody>
+      {% for h in habits %}
+        {% set cnt = counts[h['id']] %}
+        <tr>
+          <td>{{ h['name'] }}</td>
+          <td>{{ h['target_per_day'] }}</td>
+          <td>
+            <input type="number" min="0" name="habit_{{h['id']}}" value="{{cnt}}" />
+          </td>
+          <td>{{ "✓" if cnt >= h['target_per_day'] else "·" }}</td>
+          <td>
+            <a class="btn" href="{{ url_for('history', habit_id=h['id']) }}">30-day</a>
+            <a class="btn" href="{{ url_for('stats', habit_id=h['id']) }}">Stats</a>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <button class="primary" type="submit">Save Today</button>
+  </form>
+  {% else %}
+    <p>No habits yet. Add one below.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Add a Habit</h2>
+  <form method="post" action="{{ url_for('add_habit') }}">
+    <div class="row">
+      <input type="text" name="name" placeholder="e.g., Drink Water" required>
+      <input type="number" name="target" min="1" value="1" required>
+      <button class="primary" type="submit">Add</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
